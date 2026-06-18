@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entra Agent ID Academy — Identify · Govern · Hygiene · Strategy</title>
+  <meta name="description" content="A modular, 30-minute-per-module enterprise training program for identifying, detecting, managing, governing, and strategically aligning Microsoft Entra Agent IDs across M365, Azure, AWS, GCP and on-prem at 100K+ user scale." />
+  <script>
+    // Theme detection — must run before paint.
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem("agentid-academy-theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AID</div>
+        <div>
+          <div class="brand-title">Agent ID Academy</div>
+          <div class="brand-sub">Microsoft Entra · Enterprise Edition</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Your progress</span><span id="progressLabel">0 / 8 modules</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <a class="nav-item" href="#/" style="font-weight:600">🏠 <span style="margin-left:8px">Curriculum home</span></a>
+
+      <div class="nav-section-title">Modules</div>
+      <ul class="nav" id="nav"></ul>
+
+      <div class="sidebar-foot">
+        Built for identity SMEs &amp; platform teams.<br />
+        Object model: Blueprint → BlueprintPrincipal → Agent Identity.<br />
+        Progress is stored locally in your browser.
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="btn icon-btn mobile-toggle" id="menuBtn" aria-label="Open menu">☰</button>
+        <span class="crumb" id="crumb">Academy / Curriculum</span>
+        <span class="spacer"></span>
+        <button class="btn" id="printBtn" title="Print or save current page as PDF">⎙ Print / PDF</button>
+        <button class="btn" id="themeToggle">☾ Dark</button>
+      </div>
+      <div class="content" id="view"></div>
+    </main>
+  </div>
+
+  <script src="assets/content.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>
